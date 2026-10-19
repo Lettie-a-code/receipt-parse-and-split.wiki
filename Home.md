@@ -12,9 +12,13 @@
 ## Principle of Least Privilege
 ### Poor Practice
 Application
+
     ↓
+
 inventory_app (LOGIN)
+
     ↓
+
 inventory_rw (Read/Write)
 
 ### Recommended Practice
@@ -25,14 +29,18 @@ inventory_rw (Read/Write)
 
 Used for:
 - Backups
+
 - Upgrades
+
 - **Role management**
+
 - Maintenance
 
 2. Database Owner Role
 
 **A role that owns database objects but cannot log in.**
-- Purpose:
+
+#### Purpose:
 - Owns schemas
 - Owns tables
 - Owns views
@@ -40,20 +48,30 @@ Used for:
 - **Cannot be used directly by users or applications.**
 
 3. Application Login Role
+
 CREATE ROLE inventory_app
+
 LOGIN
+
 PASSWORD 'SecurePassword';
 
 4. CREATE ROLE inventory_app
+
 LOGIN
+
 PASSWORD 'SecurePassword';
 
+
 5. Grant Permissions:
+
 GRANT SELECT ON ALL TABLES IN SCHEMA public
+
 TO inventory_ro;
 
 GRANT SELECT, INSERT, UPDATE, DELETE
+
 ON ALL TABLES IN SCHEMA public
+
 TO inventory_rw;
 
 
