@@ -1,6 +1,7 @@
-#Welcome to the postgre superuse Wiki!
-##Why Avoid Using the postgres Superuser?
-###The **postgres role** is a superuser, meaning it can:
+# Welcome to the postgre superuse Wiki!
+
+## Why Avoid Using the postgres Superuser?
+### The **postgres role** is a superuser, meaning it can:
 - Read every table
 - Modify any database object
 - Create and drop databases
@@ -8,17 +9,20 @@
 - Bypass permission checks
 - Execute potentially dangerous administrative operations
 
-##Principle of Least Privilege
-###Poor Practice
+## Principle of Least Privilege
+### Poor Practice
 Application
     ↓
 inventory_app (LOGIN)
     ↓
 inventory_rw (Read/Write)
-###Recommended Practice
+
+### Recommended Practice
+
 1. Administrative Superuser
 
-####Reserved for DBA tasks only.
+#### Reserved for DBA tasks only.
+
 Used for:
 - Backups
 - Upgrades
@@ -26,6 +30,7 @@ Used for:
 - Maintenance
 
 2. Database Owner Role
+
 **A role that owns database objects but cannot log in.**
 - Purpose:
 - Owns schemas
