@@ -1,4 +1,4 @@
-# Welcome to the postgre superuse Wiki!
+# Welcome to the postgre superuser Wiki!
 
 ## Why Avoid Using the postgres Superuser?
 ### The **postgres role** is a superuser, meaning it can:
